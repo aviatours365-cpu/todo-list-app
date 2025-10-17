@@ -24,8 +24,10 @@ listContainer.addEventListener(
       e.target.classList.toggle("checked");
       saveData(); // Сохраняем данные после отметки
     } else if (e.target.tagName === "SPAN") {
-      e.target.parentElement.remove();
-      saveData(); // Сохраняем данные после удаления
+      if (confirm("Are you sure?")) {
+        e.target.parentElement.remove();
+        saveData(); // Сохраняем данные после удаления
+      }
     }
   },
   false
